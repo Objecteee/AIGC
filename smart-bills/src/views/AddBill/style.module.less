@@ -1,0 +1,357 @@
+@primary: #1677ff;
+@primary-light: #e6f4ff;
+@border: #f0f0f0;
+@text: #333;
+@text-secondary: #666;
+@background: #f8f9fa;
+@white: #fff;
+@shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+.addBillWrap {
+  padding: 0;
+  background: @background;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.header {
+  position: relative;
+  padding: 16px;
+  background: @white;
+  box-shadow: @shadow;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.backButton {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+  
+  .za-icon {
+    font-size: 20px;
+    color: @text;
+  }
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+  color: @text;
+}
+
+.content {
+  flex: 1;
+  padding: 20px 16px;
+  overflow-y: auto;
+}
+
+.payTypeTabs {
+  margin-bottom: 24px;
+  
+  :global(.za-radio-group) {
+    display: flex;
+    background: @white;
+    border-radius: 12px;
+    padding: 4px;
+    box-shadow: @shadow;
+  }
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  border: none !important;
+  background: transparent !important;
+  padding: 10px 0;
+  font-weight: 500;
+  
+  &:global(.za-radio--checked) {
+    background: @primary !important;
+    color: @white !important;
+    border-radius: 8px !important;
+  }
+}
+
+.dateSection {
+  background: @white;
+  border-radius: 16px;
+  padding: 24px 16px;
+  margin-bottom: 20px;
+  box-shadow: @shadow;
+  text-align: center;
+}
+
+.timeSection {
+  background: @white;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 20px;
+  box-shadow: @shadow;
+}
+
+.amountSection {
+  background: @white;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 20px;
+  box-shadow: @shadow;
+}
+
+.amountDisplay {
+  display: flex;
+  align-items: center;
+  background: @background;
+  border-radius: 12px;
+  padding: 16px;
+  border: 2px solid transparent;
+  transition: all 0.2s;
+  min-height: 60px;
+  cursor: pointer;
+  
+  &:hover {
+    background: darken(@background, 5%);
+  }
+  
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.currencySymbol {
+  font-size: 24px;
+  font-weight: 600;
+  color: @text;
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+
+.amountText {
+  flex: 1;
+  font-size: 24px;
+  font-weight: 500;
+  color: @text;
+  text-align: left;
+}
+
+.dateInput {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: 20px;
+  background: @primary-light;
+  color: @primary;
+  font-size: 14px;
+  cursor: pointer;
+  
+  .calendarIcon {
+    margin-right: 6px;
+    font-size: 16px;
+  }
+}
+
+.typeSection {
+  background: @white;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 20px;
+  box-shadow: @shadow;
+}
+
+.sectionTitle {
+  font-size: 15px;
+  color: @text-secondary;
+  margin: 0 0 16px 0;
+  font-weight: 500;
+}
+
+.typeGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.typeItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0;
+  border-radius: 12px;
+  background: @background;
+  transition: all 0.2s;
+  cursor: pointer;
+  
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.typeIconWrapper {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: @white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.typeIcon {
+  font-size: 20px;
+  color: @text-secondary;
+}
+
+.typeName {
+  font-size: 12px;
+  color: @text-secondary;
+}
+
+.typeItem.active {
+  background: @primary-light;
+  
+  .typeIconWrapper {
+    background: @primary;
+  }
+  
+  .typeIcon {
+    color: @white;
+  }
+  
+  .typeName {
+    color: @primary;
+    font-weight: 500;
+  }
+}
+
+.remarkSection {
+  background: @white;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 20px;
+  box-shadow: @shadow;
+}
+
+.remarkDisplay {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid @border;
+  background: @white;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  color: @text;
+  
+  &:empty::before {
+    content: '添加备注...';
+    color: @text-secondary;
+  }
+}
+
+.buttonContainer {
+  padding: 0 16px 20px;
+  flex-shrink: 0;
+}
+
+.submitButton {
+  width: 100%;
+  height: 48px;
+  border-radius: 24px;
+  font-size: 16px;
+  font-weight: 500;
+  background: @primary;
+  border: none;
+  box-shadow: @shadow;
+  transition: all 0.2s;
+  
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+// 数字键盘遮罩层样式
+.keyboardOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+// 数字键盘样式
+.keyboard {
+  background: @white;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  padding: 20px 16px 40px;
+  width: 100%;
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.keyboardRow {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.key {
+  flex: 1;
+  height: 60px;
+  border: none;
+  background: @background;
+  border-radius: 16px;
+  font-size: 24px;
+  font-weight: 500;
+  color: @text;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 6px;
+  
+  &:active {
+    background: darken(@background, 10%);
+    transform: scale(0.95);
+  }
+  
+  .za-icon {
+    font-size: 22px;
+  }
+}

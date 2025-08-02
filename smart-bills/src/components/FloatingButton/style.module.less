@@ -1,0 +1,28 @@
+.floatingButton {
+  position: fixed;
+  bottom: 70px;
+  right: 40px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: rgba(0, 127, 255, 0.7); /* 添加透明度 0.7 */
+  box-shadow: 0 4px 8px rgba(0, 127, 255, 0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  z-index: 100;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 12px rgba(0, 127, 255, 0.4);
+    background-color: rgba(0, 127, 255, 0.9); /* 悬停时稍微不透明些 */
+  }
+
+  .plusIcon {
+    font-size: 32px;
+    color: white;
+    font-weight: bold;
+  }
+}

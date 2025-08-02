@@ -1,0 +1,109 @@
+.popupContainer {
+  :global {
+    .za-popup__container {
+      border-radius: 16px 16px 0 0;
+    }
+  }
+}
+
+.modalContent {
+  padding: 24px 16px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.modalTitle {
+  font-size: 18px;
+  font-weight: 500;
+  margin: 0;
+  color: #333;
+}
+
+.closeIcon {
+  font-size: 20px;
+  color: #999;
+  cursor: pointer;
+}
+
+.typeSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.iconWrapper {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.typeIcon {
+  font-size: 24px;
+}
+
+.typeName {
+  font-size: 16px;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.amount {
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.detailSection {
+  margin-bottom: 16px;
+  background-color: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.detailCell {
+  padding: 12px 0;
+  
+  :global {
+    .za-cell__title {
+      flex: 0 0 60px;
+    }
+    .za-cell__description {
+      color: #333;
+    }
+  }
+}
+
+.cellIcon {
+  color: #999;
+  margin-right: 8px;
+}
+
+.buttonGroup {
+  margin-top: 32px;
+  
+  .copyButton {
+    margin-bottom: 12px;
+    border-radius: 8px;
+  }
+  
+  .closeButton {
+    border-radius: 8px;
+    background-color: #f7f7f7;
+    color: #333;
+    
+    &:active {
+      background-color: #eee;
+    }
+  }
+}
